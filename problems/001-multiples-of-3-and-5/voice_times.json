@@ -1,0 +1,264 @@
+{
+ "HookRace": {
+  "dur": 23.508,
+  "speech_end": 23.508,
+  "sent_times": [
+   0.0,
+   2.452,
+   7.753,
+   10.084,
+   13.882,
+   17.038
+  ],
+  "cue_times": [
+   0.0,
+   2.452,
+   7.753,
+   10.084,
+   13.882,
+   17.038
+  ],
+  "sentences": [
+   "Here is a simple question.",
+   "Add up every number below one thousand that is a multiple of three or five.",
+   "A computer can do that in a blink.",
+   "But what if I ask for every number below one quintillion?",
+   "Your loop would run for thousands of years.",
+   "Today, we will solve it in one line, using a trick a ten year old figured out more than two hundred years ago."
+  ]
+ },
+ "ProblemCard": {
+  "dur": 15.992,
+  "speech_end": 15.992,
+  "sent_times": [
+   0.0,
+   2.745,
+   5.369,
+   9.695,
+   11.848
+  ],
+  "cue_times": [
+   0.0,
+   2.745,
+   5.369,
+   9.695,
+   11.848
+  ],
+  "sentences": [
+   "This is Project Euler, problem one.",
+   "Take the natural numbers below ten.",
+   "The multiples of three or five are three, five, six, and nine.",
+   "They add up to twenty three.",
+   "Now do the same for every number below one thousand."
+  ]
+ },
+ "BruteForce": {
+  "dur": 34.114,
+  "speech_end": 34.114,
+  "sent_times": [
+   0.0,
+   2.167,
+   7.138,
+   11.872,
+   18.191,
+   19.816,
+   21.11,
+   23.396,
+   27.331,
+   31.356
+  ],
+  "cue_times": [
+   0.0,
+   2.167,
+   7.138,
+   11.872,
+   18.191,
+   19.816,
+   21.11,
+   23.396,
+   27.331,
+   31.356
+  ],
+  "sentences": [
+   "The obvious way is a loop.",
+   "Go through every number from one to nine hundred ninety nine.",
+   "If it divides evenly by three, or by five, add it to the total.",
+   "That is five lines of Python, and it gives two hundred thirty three thousand, one hundred sixty eight.",
+   "Problem solved?",
+   "Not quite.",
+   "This loop does one step per number.",
+   "One thousand numbers, one thousand steps.",
+   "One quintillion numbers, one quintillion steps.",
+   "We need a way to skip the counting entirely."
+  ]
+ },
+ "GaussPairs": {
+  "dur": 35.745,
+  "speech_end": 35.745,
+  "sent_times": [
+   0.0,
+   6.608,
+   8.976,
+   12.551,
+   15.455,
+   18.637,
+   23.221,
+   26.706,
+   29.731
+  ],
+  "cue_times": [
+   0.0,
+   6.608,
+   8.976,
+   12.551,
+   15.455,
+   18.637,
+   23.221,
+   26.706,
+   29.731
+  ],
+  "sentences": [
+   "The story goes that a young Carl Friedrich Gauss was asked to add the numbers from one to one hundred.",
+   "He did not add them one by one.",
+   "He wrote the list forward, and then backward underneath.",
+   "One plus one hundred is one hundred one.",
+   "Two plus ninety nine is one hundred one.",
+   "Every pair is one hundred one, and there are one hundred pairs.",
+   "But we counted every number twice, so we divide by two.",
+   "The answer is five thousand fifty.",
+   "In general, the sum from one to n is n times n plus one, divided by two."
+  ]
+ },
+ "ScaleUp": {
+  "dur": 39.514,
+  "speech_end": 39.514,
+  "sent_times": [
+   0.0,
+   2.225,
+   6.898,
+   15.103,
+   17.183,
+   27.449,
+   29.855,
+   36.345
+  ],
+  "cue_times": [
+   0.0,
+   2.225,
+   6.898,
+   15.103,
+   17.183,
+   27.449,
+   29.855,
+   36.345
+  ],
+  "sentences": [
+   "Now the multiples of three.",
+   "Three, six, nine, all the way to nine hundred ninety nine.",
+   "Pull out the three, and you get three times the sum of one, two, three, up to three hundred thirty three.",
+   "That is a Gauss sum.",
+   "Three times three hundred thirty three times three hundred thirty four, over two, gives one hundred sixty six thousand, eight hundred thirty three.",
+   "Do the same for five.",
+   "The largest multiple below one thousand is nine hundred ninety five, which is five times one hundred ninety nine.",
+   "That sum is ninety nine thousand, five hundred."
+  ]
+ },
+ "VennOverlap": {
+  "dur": 40.46,
+  "speech_end": 40.46,
+  "sent_times": [
+   0.0,
+   1.162,
+   5.279,
+   7.216,
+   11.877,
+   18.25,
+   23.547,
+   34.768,
+   39.289
+  ],
+  "cue_times": [
+   0.0,
+   1.162,
+   5.279,
+   7.216,
+   11.877,
+   18.25,
+   23.547,
+   34.768,
+   39.289
+  ],
+  "sentences": [
+   "But wait.",
+   "Fifteen is a multiple of three, and also of five.",
+   "We added it twice.",
+   "So did thirty, forty five, and every multiple of fifteen.",
+   "This is the principle of inclusion and exclusion: add both groups, then subtract the overlap once.",
+   "The multiples of fifteen add up to thirty three thousand, one hundred sixty five.",
+   "So the answer is one hundred sixty six thousand, eight hundred thirty three, plus ninety nine thousand, five hundred, minus thirty three thousand, one hundred sixty five.",
+   "That is two hundred thirty three thousand, one hundred sixty eight.",
+   "Same as the loop."
+  ]
+ },
+ "FastCode": {
+  "dur": 32.459,
+  "speech_end": 32.459,
+  "sent_times": [
+   0.0,
+   2.765,
+   11.74,
+   17.911,
+   19.448,
+   22.238,
+   25.418,
+   30.05,
+   31.521
+  ],
+  "cue_times": [
+   0.0,
+   2.765,
+   11.74,
+   17.911,
+   19.448,
+   22.238,
+   25.418,
+   30.05
+  ],
+  "sentences": [
+   "In code, we write one small function.",
+   "It takes a step size k and a limit n, counts how many multiples there are, and returns k times m times m plus one, over two.",
+   "Then the answer is the function for three, plus the function for five, minus the function for fifteen.",
+   "Let us race them.",
+   "Below one thousand, both are instant.",
+   "Below one billion, the loop takes about a minute.",
+   "Below one quintillion, the loop would need thousands of years.",
+   "The formula?",
+   "Still instant."
+  ]
+ },
+ "Outro": {
+  "dur": 16.928,
+  "speech_end": 16.928,
+  "sent_times": [
+   0.0,
+   6.457,
+   10.787,
+   12.773,
+   13.687
+  ],
+  "cue_times": [
+   0.0,
+   6.457,
+   10.787,
+   12.773,
+   13.687
+  ],
+  "sentences": [
+   "The lesson of problem one: before you write a loop, ask if there is a pattern you can count instead.",
+   "Next time, we look at the Fibonacci numbers, and a strange fact.",
+   "Every third one is even.",
+   "Why?",
+   "Subscribe, and I will see you in problem two."
+  ]
+ }
+}

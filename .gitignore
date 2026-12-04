@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Manim output (rendered videos, frames, TeX cache)
+media/
+**/media/
+*.mp4
+*.mov
+*.gif
+partial_movie_files/
+Tex/
+texts/
+
+# Audio (voice-over is not part of this repo)
+*.wav
+*.mp3
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
