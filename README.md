@@ -31,12 +31,12 @@ problem you get:
 
 | # | Problem | Key idea | Video | Code | Status |
 |:-:|---|---|:-:|:-:|:-:|
-| 1 | Multiples of 3 and 5 | Gauss sum + inclusion-exclusion: $S(3)+S(5)-S(15)$ | [▶ Watch](https://youtu.be/ZGvEXSjNtZU) | [001](problems/001-multiples-of-3-and-5) | ✅ Solved |
+| 1 | Multiples of 3 and 5 | Gauss sum + inclusion-exclusion: S(3) + S(5) − S(15) | [▶ Watch](https://youtu.be/ZGvEXSjNtZU) | [001](problems/001-multiples-of-3-and-5) | ✅ Solved |
 | 2 | Even Fibonacci numbers | Every third Fibonacci number is even | — | — | 🔜 Coming soon |
-| 3 | Largest prime factor | Trial division only up to $\sqrt{n}$ | — | — | 🔜 Coming soon |
+| 3 | Largest prime factor | Trial division only up to √n | — | — | 🔜 Coming soon |
 | 4 | Largest palindrome product | Search downward and prune early | — | — | 🔜 Coming soon |
-| 5 | Smallest multiple | $\mathrm{lcm}(1, 2, \dots, 20)$ from prime powers | — | — | 🔜 Coming soon |
-| 6 | Sum square difference | Closed forms for $\sum k$ and $\sum k^2$ | — | — | 🔜 Coming soon |
+| 5 | Smallest multiple | lcm(1, 2, …, 20) from prime powers | — | — | 🔜 Coming soon |
+| 6 | Sum square difference | Closed forms for Σk and Σk² | — | — | 🔜 Coming soon |
 | 7 | 10001st prime | Sieve of Eratosthenes | — | — | 🔜 Coming soon |
 | 8 | Largest product in a series | Sliding window | — | — | 🔜 Coming soon |
 | 9 | Special Pythagorean triplet | Euclid's formula for triples | — | — | 🔜 Coming soon |
@@ -117,5 +117,5 @@ helps a lot.
 
 ## License
 
-[MIT](LICENSE) © 2026 Diyar947. Problem statements belong to
+[MIT](LICENSE) © 2026 Samed Yolcu. Problem statements belong to
 [Project Euler](https://projecteuler.net) and are paraphrased here.

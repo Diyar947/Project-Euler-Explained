@@ -71,7 +71,7 @@ For $n = 1000$:
 ## Step 3: inclusion-exclusion
 
 Adding $S(3)$ and $S(5)$ counts 15, 30, 45, ... twice, because they are multiples
-of both 3 and 5, that is, of $\operatorname{lcm}(3, 5) = 15$. Subtract them once:
+of both 3 and 5, that is, of $\mathrm{lcm}(3, 5) = 15$. Subtract them once:
 
 ```math
 \text{answer} = S(3) + S(5) - S(15) = 166{,}833 + 99{,}500 - 33{,}165 .
