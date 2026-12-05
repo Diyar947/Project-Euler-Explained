@@ -123,16 +123,11 @@ behind the numbers in the video. Then
 \frac{10^{18}\ \text{iterations}}{10^{7}\ \text{iterations/s}} = 10^{11}\ \text{s} \approx 3{,}000\ \text{years}.
 ```
 
-The closed form answers in about a microsecond:
+The closed form answers in about a microsecond. Try it in Python:
 
-```bash
-python fast.py 1000000000000000000
-```
-
-Measure your own machine (takes a few seconds):
-
-```bash
-python brute.py --measure
+```python
+from fast import solve
+print(solve(10**18))
 ```
 
 ## Run it

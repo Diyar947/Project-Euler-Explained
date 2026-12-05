@@ -36,8 +36,7 @@ BIG_N = 10 ** 18
 BIG_ANSWER = S(3, BIG_N) + S(5, BIG_N) - S(15, BIG_N)
 
 # Per-iteration cost of the Python loop: ~100 ns, i.e. ~10 million iterations
-# per second, measured with `python brute.py --measure` on a desktop PC.
-# Re-measure on your machine and change it if you like.
+# per second, measured on a desktop PC (time brute.solve(10**7) to check yours).
 LOOP_NS = 100
 FORMULA_SEC = 1e-6                                       # rough estimate, ~1 µs
 
