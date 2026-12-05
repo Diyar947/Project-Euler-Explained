@@ -156,6 +156,7 @@ def cue_times(duration: float, sentences: list[str]) -> list[float]:
 
 VOICE_LEAD = 0.35   # s of picture before the voice starts in each scene
 VOICE_TAIL = 0.9    # s after the last word (breathing room / transition)
+VOICE_HOLD = 1.3    # s the final picture of a scene stays still before the transition
 
 
 class EulerScene(Scene):
@@ -216,9 +217,19 @@ class EulerScene(Scene):
         t = self.script_len if i >= len(self.cues) else self.cues[i]
         return max(lo, t - self.now())
 
+    def play(self, *args, **kwargs):
+        super().play(*args, **kwargs)
+        self._last_anim = self.now()
+
     def finish(self):
-        """Pad the scene to exactly its script length."""
+        """Pad the scene to exactly its script length. With a recorded voice,
+        also make sure the last animation is held for at least VOICE_HOLD s
+        (so a final formula is readable before the transition)."""
         self.wait_to(self.script_len)
+        if hasattr(self, "_late_log"):
+            hold = VOICE_HOLD - (self.now() - getattr(self, "_last_anim", 0.0))
+            if hold > 1 / config.frame_rate:
+                self.wait(hold)
 
 
 # ── series pieces ───────────────────────────────────────────────────────
@@ -386,8 +397,9 @@ def output_box(label="output", width=4.2, height=1.1) -> VGroup:
 class RaceBars(VGroup):
     """Log-scale time bars. rows = [(label, seconds, color), ...]."""
 
-    TICKS = [(1e-6, "1 µs"), (1e-3, "1 ms"), (1, "1 s"), (60, "1 min"),
-             (86400, "1 day"), (31_557_600, "1 yr"), (31_557_600_000, "1000 yr")]
+    # spaced at least ~3 decades apart so the labels never touch
+    TICKS = [(1e-6, "1 µs"), (1e-3, "1 ms"), (1, "1 s"),
+             (86400, "1 day"), (31_557_600_000, "1000 yr")]
 
     def __init__(self, rows, width=9.0, bar_h=0.42, gap=0.28,
                  lo=1e-7, hi=1e12, label_w=2.6, **kw):
@@ -444,8 +456,10 @@ def end_card(next_problem: int, next_title: str) -> VGroup:
     inside = VGroup(Mono(f"#{next_problem}", 64, GOLD, weight=BOLD),
                     T(next_title, 30, FG)).arrange(DOWN, buff=0.25).move_to(frame)
     left = VGroup(nxt, VGroup(frame, inside)).arrange(DOWN, buff=0.25)
-    sub_ring = Circle(radius=1.45, stroke_color=FG, stroke_width=3)
-    sub_txt = T("Subscribe", 30, FG, weight=BOLD).move_to(sub_ring)
+    # YouTube's subscribe element is a fixed 298 px circle in a 1920 px frame
+    sub_ring = Circle(radius=298 / 1920 * config.frame_width / 2, stroke_color=FG, stroke_width=3)
+    sub_txt = T("Subscribe", 26, FG, weight=BOLD)
+    sub_txt.scale_to_fit_width(min(sub_txt.width, sub_ring.width * 0.78)).move_to(sub_ring)
     right = VGroup(sub_ring, sub_txt)
     g = VGroup(left, right).arrange(RIGHT, buff=1.4)
     foot = T(f"{CHANNEL} · {SERIES}", 22, MUTED).to_edge(DOWN, buff=0.5)

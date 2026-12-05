@@ -32,7 +32,7 @@ problem you get:
 | # | Problem | Key idea | Video | Code | Status |
 |:-:|---|---|:-:|:-:|:-:|
 | 1 | Multiples of 3 and 5 | Gauss sum + inclusion-exclusion: S(3) + S(5) − S(15) | [▶ Watch](https://youtu.be/ZGvEXSjNtZU) | [001](problems/001-multiples-of-3-and-5) | ✅ Solved |
-| 2 | Even Fibonacci numbers | Every third Fibonacci number is even | — | — | 🔜 Coming soon |
+| 2 | Even Fibonacci numbers | Every third term is even: E(k) = 4·E(k−1) + E(k−2) | [▶ Watch](https://youtu.be/b8xnjicnjy0) | [002](problems/002-even-fibonacci-numbers) | ✅ Solved |
 | 3 | Largest prime factor | Trial division only up to √n | — | — | 🔜 Coming soon |
 | 4 | Largest palindrome product | Search downward and prune early | — | — | 🔜 Coming soon |
 | 5 | Smallest multiple | lcm(1, 2, …, 20) from prime powers | — | — | 🔜 Coming soon |

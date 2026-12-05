@@ -1,0 +1,366 @@
+{
+ "HookEven": {
+  "dur": 27.386,
+  "speech_end": 27.387,
+  "sent_times": [
+   0.0,
+   1.807,
+   8.297,
+   10.439,
+   11.288,
+   12.307,
+   13.712,
+   15.731,
+   19.052,
+   21.514
+  ],
+  "cue_times": [
+   0.0,
+   1.807,
+   8.297,
+   10.439,
+   11.288,
+   12.307,
+   13.712,
+   15.731,
+   19.052,
+   21.514
+  ],
+  "sentences": [
+   "Look at the Fibonacci numbers.",
+   "One, two, three, five, eight, thirteen, twenty one, thirty four.",
+   "Now colour the even ones.",
+   "Two.",
+   "Eight.",
+   "Thirty four.",
+   "One hundred forty four.",
+   "Every third number, without a single exception.",
+   "That is not a coincidence.",
+   "By the end of this video, you will see exactly why, and you will use it to skip two thirds of the work."
+  ]
+ },
+ "ProblemCard": {
+  "dur": 21.229,
+  "speech_end": 21.226,
+  "sent_times": [
+   0.0,
+   2.882,
+   7.835,
+   16.448
+  ],
+  "cue_times": [
+   0.0,
+   2.882,
+   7.835,
+   16.448
+  ],
+  "sentences": [
+   "This is Project Euler, problem two.",
+   "Each new term of the Fibonacci sequence is the sum of the two before it.",
+   "Starting with one and two, the first terms are one, two, three, five, eight, thirteen, and so on.",
+   "Find the sum of the even valued terms that do not exceed four million."
+  ]
+ },
+ "BruteForce": {
+  "dur": 41.316,
+  "speech_end": 41.311,
+  "sent_times": [
+   0.0,
+   2.005,
+   4.712,
+   9.797,
+   14.807,
+   17.476,
+   22.58,
+   28.703,
+   30.665,
+   33.439,
+   36.241
+  ],
+  "cue_times": [
+   0.0,
+   2.005,
+   4.712,
+   9.797,
+   14.807,
+   17.476,
+   22.58,
+   28.703,
+   30.665,
+   33.439,
+   36.241
+  ],
+  "sentences": [
+   "The direct approach is easy.",
+   "Keep two variables, a and b.",
+   "At every step, check if a is even, and if so, add it to the total.",
+   "Then slide forward: a becomes b, and b becomes a plus b.",
+   "Stop when a passes four million.",
+   "That gives four million, six hundred thirteen thousand, seven hundred thirty two.",
+   "And it is fast, because the Fibonacci numbers grow so quickly that we only need thirty two terms.",
+   "So why go further?",
+   "Because two thirds of those steps are wasted.",
+   "We generate a number just to throw it away.",
+   "If the even terms follow a pattern, we can jump straight from one even term to the next."
+  ]
+ },
+ "ParityCycle": {
+  "dur": 53.566,
+  "speech_end": 53.566,
+  "sent_times": [
+   0.0,
+   4.59,
+   7.184,
+   9.297,
+   11.788,
+   14.203,
+   18.392,
+   22.854,
+   27.429,
+   31.816,
+   36.542,
+   43.269,
+   52.099
+  ],
+  "cue_times": [
+   0.0,
+   4.59,
+   7.184,
+   9.297,
+   11.788,
+   14.203,
+   18.392,
+   22.854,
+   27.429,
+   31.816,
+   36.542,
+   43.269,
+   52.099
+  ],
+  "sentences": [
+   "Let us ignore the size of the numbers and only keep track of odd and even.",
+   "There are only three rules that matter.",
+   "Odd plus odd is even.",
+   "Odd plus even is odd.",
+   "Even plus odd is odd.",
+   "The sequence starts with one and two: odd, then even.",
+   "One plus two is three: odd plus even, so odd.",
+   "Two plus three is five: even plus odd, so odd.",
+   "Three plus five is eight: odd plus odd, so even.",
+   "Now the last two terms are odd, even again, exactly where we started.",
+   "The pattern is a loop of length three: odd, odd, even, odd, odd, even, forever.",
+   "And since the Fibonacci sequence that most people know starts with one, one, the even terms sit at positions three, six, nine, and so on.",
+   "Every third term."
+  ]
+ },
+ "EvenRecurrence": {
+  "dur": 60.785,
+  "speech_end": 60.783,
+  "sent_times": [
+   0.0,
+   5.014,
+   8.825,
+   10.495,
+   15.193,
+   21.571,
+   27.193,
+   34.222,
+   40.458,
+   46.505,
+   52.712,
+   53.731,
+   57.108
+  ],
+  "cue_times": [
+   0.0,
+   5.014,
+   8.825,
+   10.495,
+   15.193,
+   21.571,
+   27.193,
+   34.222,
+   40.458,
+   46.505,
+   52.712,
+   53.731,
+   57.108
+  ],
+  "sentences": [
+   "So the even terms are F three, F six, F nine.",
+   "Can we build each one directly from the earlier even terms?",
+   "Start from the definition.",
+   "F of n equals F of n minus one plus F of n minus two.",
+   "Expand the first term, and we get two F of n minus two, plus F of n minus three.",
+   "Expand again: three F of n minus three, plus two F of n minus four.",
+   "Split one of those F of n minus four into F of n minus five plus F of n minus six.",
+   "Now F of n minus four plus F of n minus five is just F of n minus three.",
+   "So F of n equals four F of n minus three, plus F of n minus six.",
+   "In words: each even term is four times the previous even term, plus the one before that.",
+   "Check it.",
+   "Four times eight plus two is thirty four.",
+   "Four times thirty four plus eight is one hundred forty four."
+  ]
+ },
+ "GoldenSpiral": {
+  "dur": 46.673,
+  "speech_end": 46.67,
+  "sent_times": [
+   0.0,
+   1.231,
+   3.788,
+   10.835,
+   16.948,
+   20.929,
+   27.316,
+   31.505,
+   41.514
+  ],
+  "cue_times": [
+   0.0,
+   1.231,
+   3.788,
+   10.835,
+   16.948,
+   20.929,
+   27.316,
+   31.505,
+   41.514
+  ],
+  "sentences": [
+   "Why four?",
+   "The answer is the golden ratio.",
+   "Put squares side by side with sides one, one, two, three, five, eight, thirteen.",
+   "Together they fill a rectangle, and a quarter circle in each square draws the famous spiral.",
+   "Now divide each Fibonacci number by the one before it.",
+   "Two, one and a half, one point six six, one point six, one point six two five.",
+   "The ratios settle on phi, one point six one eight.",
+   "Even terms are three steps apart, so their ratio approaches phi cubed, which is two plus the square root of five, about four point two three six.",
+   "That is where the four comes from, and the small leftover is the extra term in the recurrence."
+  ]
+ },
+ "FastCode": {
+  "dur": 30.436,
+  "speech_end": 30.434,
+  "sent_times": [
+   0.0,
+   1.976,
+   6.269,
+   13.024,
+   18.958,
+   23.127,
+   25.92
+  ],
+  "cue_times": [
+   0.0,
+   1.976,
+   6.269,
+   13.024,
+   18.958,
+   23.127,
+   25.92
+  ],
+  "sentences": [
+   "Here is the faster version.",
+   "Start with the first two even terms, two and eight.",
+   "At each step, add the current one to the total, and compute the next as four times b plus a.",
+   "The answer is the same, four million, six hundred thirteen thousand, seven hundred thirty two.",
+   "But the loop now runs only eleven times instead of thirty two.",
+   "For four million, both are instant.",
+   "The lesson is about structure: we skipped every number we never needed."
+  ]
+ },
+ "CodeWalk": {
+  "dur": 39.221,
+  "speech_end": 39.217,
+  "sent_times": [
+   0.0,
+   3.118,
+   11.608,
+   17.882,
+   23.505,
+   26.495,
+   30.241,
+   36.854
+  ],
+  "cue_times": [
+   0.0,
+   3.118,
+   11.608,
+   17.882,
+   23.505,
+   26.495,
+   30.241,
+   36.854
+  ],
+  "sentences": [
+   "Let us read the fast version line by line.",
+   "The comment on top is the rule we just proved: each even term is four times the previous even term, plus the one before that.",
+   "The variables a and b hold two even terms in a row, starting with two and eight.",
+   "The loop runs while a is at most four million, because the problem says not exceeding.",
+   "Inside the loop, we add a to the total.",
+   "Then both variables move one step at the same time.",
+   "Python computes the whole right side first, so the new b uses the old values of a and b.",
+   "When the loop ends, we print the total."
+  ]
+ },
+ "Complexity": {
+  "dur": 43.616,
+  "speech_end": 43.613,
+  "sent_times": [
+   0.0,
+   1.524,
+   11.042,
+   15.061,
+   19.778,
+   22.656,
+   27.278,
+   31.92,
+   37.259
+  ],
+  "cue_times": [
+   0.0,
+   1.524,
+   11.042,
+   15.061,
+   19.778,
+   22.656,
+   27.278,
+   31.92,
+   37.259
+  ],
+  "sentences": [
+   "How does this scale?",
+   "The Fibonacci numbers grow by about one point six times at every step, so the number of terms below n is only about the logarithm of n.",
+   "That means both loops take O of log n time.",
+   "The even version does a third of the steps, but it has the same big O.",
+   "And both need only O of one memory.",
+   "So if the big O is the same, why write the even version at all?",
+   "Big O tells you how the work grows, not how much work there is.",
+   "Here we take a third of the steps, and we never check a single number for evenness.",
+   "And the idea behind it, jumping straight to the terms you need, is exactly what harder problems will ask of you."
+  ]
+ },
+ "Outro": {
+  "dur": 19.117,
+  "speech_end": 19.113,
+  "sent_times": [
+   0.0,
+   6.278,
+   12.024,
+   16.297
+  ],
+  "cue_times": [
+   0.0,
+   6.278,
+   12.024,
+   16.297
+  ],
+  "sentences": [
+   "Every third Fibonacci number is even, because odd and even follow a loop of length three.",
+   "Next time, problem three: the largest prime factor of a twelve digit number.",
+   "Your computer can find it in milliseconds, if you know where to stop looking.",
+   "Subscribe, and I will see you in problem three."
+  ]
+ }
+}
