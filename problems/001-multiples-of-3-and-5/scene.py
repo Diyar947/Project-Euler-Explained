@@ -166,7 +166,7 @@ class ProblemCard(EulerScene):
 
     def construct(self):
         self.remove(self.badge)
-        play_intro(self, P, "Multiples of 3 and 5", hold=0.5)
+        play_intro_classic(self, P, "Multiples of 3 and 5", hold=0.5)
         self.add_foreground_mobject(self.badge)
         card = problem_card(P, "Multiples of 3 and 5", [
             "Find the sum of all the multiples of 3 or 5 below 1000.",

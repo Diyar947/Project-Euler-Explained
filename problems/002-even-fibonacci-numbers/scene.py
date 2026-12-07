@@ -196,7 +196,7 @@ class ProblemCard(V):
 
     def construct(self):
         self.remove(self.badge)
-        play_intro(self, P, "Even Fibonacci numbers", hold=0.8)
+        play_intro_classic(self, P, "Even Fibonacci numbers", hold=0.8)
         self.add_foreground_mobject(self.badge)
         card = problem_card(P, "Even Fibonacci numbers", [
             "Each new term is the sum of the previous two.",

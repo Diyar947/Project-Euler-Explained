@@ -1,0 +1,330 @@
+{
+ "HookQuantum": {
+  "dur": 34.475,
+  "speech_end": 34.472,
+  "sent_times": [
+   0.0,
+   3.495,
+   7.847,
+   9.662,
+   12.079,
+   15.866,
+   18.162,
+   22.81,
+   29.403,
+   32.134
+  ],
+  "cue_times": [
+   0.0,
+   3.495,
+   7.847,
+   9.662,
+   12.079,
+   15.866,
+   18.162,
+   22.81,
+   29.403,
+   32.134
+  ],
+  "sentences": [
+   "Can AI and quantum computers break encryption?",
+   "This week, the NSA and the biggest tech companies warned about it.",
+   "Here is the math underneath.",
+   "Multiplying two primes is easy.",
+   "One thousand nine times two thousand three: instant.",
+   "Going backwards is hard.",
+   "Which two primes made two million, twenty one thousand and twenty seven?",
+   "A lot of internet encryption is built on that one way street, and it is exactly Project Euler problem three.",
+   "The obvious code needs five hours.",
+   "Ours needs less than a millisecond."
+  ]
+ },
+ "ProblemCard": {
+  "dur": 36.72,
+  "speech_end": 36.713,
+  "sent_times": [
+   0.0,
+   2.597,
+   7.023,
+   16.773,
+   22.375,
+   26.273,
+   28.736,
+   32.042,
+   33.19,
+   34.218,
+   35.431
+  ],
+  "cue_times": [
+   0.0,
+   2.597,
+   7.023,
+   16.773,
+   22.375,
+   26.273,
+   28.736,
+   32.042,
+   33.19,
+   34.218,
+   35.431
+  ],
+  "sentences": [
+   "Project Euler, problem three.",
+   "Every whole number is a product of primes in exactly one way.",
+   "Thirteen thousand one hundred ninety five is five times seven times thirteen times twenty nine, so its largest prime factor is twenty nine.",
+   "Finding these primes is called prime factorization, the hard direction from the start.",
+   "Find the largest prime factor of this twelve digit number.",
+   "Before we start, make a guess.",
+   "How many divisions does the fastest version need?",
+   "A thousand?",
+   "A million?",
+   "A billion?",
+   "Hold on to that number."
+  ]
+ },
+ "BruteForce": {
+  "dur": 20.952,
+  "speech_end": 20.954,
+  "sent_times": [
+   0.0,
+   6.495,
+   10.727,
+   15.625,
+   18.653
+  ],
+  "cue_times": [
+   0.0,
+   6.495,
+   10.727,
+   15.625,
+   18.653
+  ],
+  "sentences": [
+   "The obvious way: try every d from two up to n, and keep the largest prime divisor.",
+   "It is correct, but that is six hundred billion steps.",
+   "At about thirty nanoseconds per step in Python, that is five hours.",
+   "And the answer is hiding in the first few thousand.",
+   "We need to know when to stop."
+  ]
+ },
+ "DivisorPairs": {
+  "dur": 46.893,
+  "speech_end": 46.889,
+  "sent_times": [
+   0.0,
+   1.56,
+   3.903,
+   8.838,
+   12.301,
+   20.866,
+   27.625,
+   31.403,
+   35.718,
+   40.569
+  ],
+  "cue_times": [
+   0.0,
+   1.56,
+   3.903,
+   8.838,
+   12.301,
+   20.866,
+   27.625,
+   31.403,
+   35.718,
+   40.569
+  ],
+  "sentences": [
+   "Here is the first idea.",
+   "Divisors come in pairs.",
+   "If a times b equals n, both a and b divide n.",
+   "Draw each pair as a rectangle with area n.",
+   "For thirty six: one by thirty six, two by eighteen, three by twelve, four by nine, six by six.",
+   "As one side grows, the other shrinks, and they meet at the square, where both sides are the square root of n.",
+   "So every pair has a side no bigger than the square root.",
+   "If nothing up to the square root divides n, nothing divides it at all.",
+   "For our number, the square root is about seven hundred seventy five thousand.",
+   "That cuts six hundred billion checks down to under a million: from five hours to forty milliseconds."
+  ]
+ },
+ "FactorTree": {
+  "dur": 32.108,
+  "speech_end": 32.102,
+  "sent_times": [
+   0.0,
+   4.894,
+   8.755,
+   11.458,
+   13.421,
+   20.431,
+   23.495,
+   28.634
+  ],
+  "cue_times": [
+   0.0,
+   4.894,
+   8.755,
+   11.458,
+   13.421,
+   20.431,
+   23.495,
+   28.634
+  ],
+  "sentences": [
+   "The second idea: every factor you find makes the problem smaller.",
+   "Test d equals two, three, four, and so on.",
+   "At seventy one, it divides.",
+   "So divide it out.",
+   "Now we only need the prime factors of this smaller number, and its square root is only about ninety two thousand.",
+   "At eight hundred thirty nine, it divides again.",
+   "The number drops to about ten million, and the limit to about three thousand.",
+   "At one thousand four hundred seventy one, once more."
+  ]
+ },
+ "DivideShrink": {
+  "dur": 21.494,
+  "speech_end": 21.491,
+  "sent_times": [
+   0.0,
+   6.347,
+   8.495,
+   11.597,
+   12.931,
+   17.069
+  ],
+  "cue_times": [
+   0.0,
+   6.347,
+   8.495,
+   11.597,
+   12.931,
+   17.069
+  ],
+  "sentences": [
+   "What is left is six thousand eight hundred fifty seven, and d is already past its square root.",
+   "So nothing smaller divides it.",
+   "It is prime, and it is our answer.",
+   "Remember your guess?",
+   "The fast version needs one thousand four hundred seventy divisions.",
+   "At the end, we will see why this code still cannot break encryption."
+  ]
+ },
+ "CodeWalk": {
+  "dur": 49.459,
+  "speech_end": 49.454,
+  "sent_times": [
+   0.0,
+   1.792,
+   3.106,
+   6.449,
+   10.199,
+   17.931,
+   23.458,
+   31.116,
+   34.819,
+   37.718,
+   44.023
+  ],
+  "cue_times": [
+   0.0,
+   1.792,
+   3.106,
+   6.449,
+   10.199,
+   17.931,
+   23.458,
+   31.116,
+   34.819,
+   37.718,
+   44.023
+  ],
+  "sentences": [
+   "Here is the whole program.",
+   "Eight lines.",
+   "n is our number, and d starts at two.",
+   "The loop runs while d times d is at most n.",
+   "Using d times d instead of a square root keeps everything in whole numbers, and since n shrinks, the limit shrinks with it.",
+   "If d divides n, we divide it out with a double slash, which is integer division.",
+   "Notice that d does not move after a division, because the same prime can appear more than once, like the three twos in eight.",
+   "Only when d stops dividing do we try the next one.",
+   "And we never test whether d is prime.",
+   "By the time d reaches six, the twos and threes are already gone, so six can never divide.",
+   "When the loop ends, n itself is the answer: six thousand eight hundred fifty seven."
+  ]
+ },
+ "Complexity": {
+  "dur": 21.522,
+  "speech_end": 21.519,
+  "sent_times": [
+   0.0,
+   1.245,
+   3.81,
+   7.403,
+   15.968,
+   18.171
+  ],
+  "cue_times": [
+   0.0,
+   1.245,
+   3.81,
+   7.403,
+   15.968,
+   18.171
+  ],
+  "sentences": [
+   "How does it scale?",
+   "Trying everything is O of n.",
+   "Stopping at the square root is O of square root of n.",
+   "Dividing out cannot improve the worst case: if n is prime, there is nothing to divide out, and we still need about square root of n steps.",
+   "That is why we need both ideas.",
+   "Memory is O of one, just two variables."
+  ]
+ },
+ "RSAWall": {
+  "dur": 25.415,
+  "speech_end": 25.407,
+  "sent_times": [
+   0.0,
+   2.727,
+   9.069,
+   15.745,
+   22.097
+  ],
+  "cue_times": [
+   0.0,
+   2.727,
+   9.069,
+   15.745,
+   22.097
+  ],
+  "sentences": [
+   "So can this code break encryption?",
+   "An RSA key is a number with six hundred seventeen digits, with nothing small to divide out.",
+   "Even at a trillion checks per second, our method would need a number of years almost three hundred digits long.",
+   "Only a quantum computer running Shor's algorithm could do it fast, and nobody has built one big enough yet.",
+   "That story deserves its own video, and it is on the way."
+  ]
+ },
+ "Outro": {
+  "dur": 17.581,
+  "speech_end": 17.574,
+  "sent_times": [
+   0.0,
+   6.736,
+   10.671,
+   13.958
+  ],
+  "cue_times": [
+   0.0,
+   6.736,
+   10.671,
+   13.958
+  ],
+  "sentences": [
+   "Two ideas: divisors pair up around the square root, and every factor you find makes the problem smaller.",
+   "This series started with three problems in its first week.",
+   "From now on, there is a new one every Sunday.",
+   "Subscribe, so you do not miss that one, or the quantum video."
+  ]
+ }
+}

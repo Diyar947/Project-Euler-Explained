@@ -33,7 +33,7 @@ problem you get:
 |:-:|---|---|:-:|:-:|:-:|
 | 1 | Multiples of 3 and 5 | Gauss sum + inclusion-exclusion: S(3) + S(5) − S(15) | [▶ Watch](https://youtu.be/ZGvEXSjNtZU) | [001](problems/001-multiples-of-3-and-5) | ✅ Solved |
 | 2 | Even Fibonacci numbers | Every third term is even: E(k) = 4·E(k−1) + E(k−2) | [▶ Watch](https://youtu.be/b8xnjicnjy0) | [002](problems/002-even-fibonacci-numbers) | ✅ Solved |
-| 3 | Largest prime factor | Trial division only up to √n | — | — | 🔜 Coming soon |
+| 3 | Largest prime factor | Stop at √n, divide out every factor you find | [▶ Watch](https://youtu.be/NR-IzawLYt8) | [003](problems/003-largest-prime-factor) | ✅ Solved |
 | 4 | Largest palindrome product | Search downward and prune early | — | — | 🔜 Coming soon |
 | 5 | Smallest multiple | lcm(1, 2, …, 20) from prime powers | — | — | 🔜 Coming soon |
 | 6 | Sum square difference | Closed forms for Σk and Σk² | — | — | 🔜 Coming soon |
@@ -111,6 +111,7 @@ solve it your way, then come back and compare.
 
 - YouTube: [Eppur Si Muove](https://www.youtube.com/@Physics947) · `@Physics947`
 - Instagram: [@physics.947](https://www.instagram.com/physics.947/)
+- X: [@Physics947](https://x.com/Physics947)
 
 If a video helped you, a star on this repo or a subscribe on the channel
 helps a lot.

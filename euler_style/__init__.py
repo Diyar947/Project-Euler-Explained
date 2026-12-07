@@ -256,7 +256,8 @@ def series_intro(problem: int, title: str) -> VGroup:
     return g
 
 
-def play_intro(scene: Scene, problem: int, title: str, hold=1.6):
+def play_intro_classic(scene: Scene, problem: int, title: str, hold=1.6):
+    """Title card used in Euler #1 and #2 (kept so they re-render identically)."""
     g = series_intro(problem, title)
     chan, line, series, num, ttl = g
     scene.play(FadeIn(chan, shift=DOWN * 0.2), Create(line), run_time=0.6)
@@ -475,3 +476,15 @@ def use_vertical():
         config.pixel_width, config.pixel_height = h, w
     config.frame_width = 9
     config.frame_height = 16
+
+
+# intro sting + YouTube end screen (standard from Euler #3 on)
+from .screens import *  # noqa: E402,F401,F403
+
+
+def play_intro(scene: Scene, problem: int, title: str, hold=0.8):
+    """Series intro from Euler #3 on: prime-spiral + 947-comet sting (~3.5 s).
+    Set EULER_INTRO=classic to get the old title card instead."""
+    if os.environ.get("EULER_INTRO") == "classic":
+        return play_intro_classic(scene, problem, title, hold)
+    play_brand_intro(scene, SERIES, f"#{problem}", title, hold=hold)
