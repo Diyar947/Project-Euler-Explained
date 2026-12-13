@@ -63,22 +63,36 @@ That throws away another 77% of the checks: **1,593** instead of 7,020.
 
 ## Code
 
+The three files are exactly the code typed live in the video.
+
 [`brute.py`](brute.py), try every pair:
 
 ```python
-for a in range(lo, hi):
-    for b in range(lo, hi):
+for a in range(100, 1000):
+    for b in range(100, 1000):
         p = a * b
         if str(p) == str(p)[::-1] and p > best:
             best = p
 ```
 
-[`fast.py`](fast.py), count down, break early, step by 11:
+[`idea1.py`](idea1.py), count down, only $b \le a$, break early:
 
 ```python
-for a in range(hi, lo - 1, -1):
+for a in range(999, 99, -1):
+    for b in range(a, 99, -1):
+        p = a * b
+        if p <= best:
+            break
+        if str(p) == str(p)[::-1]:
+            best = p
+```
+
+[`fast.py`](fast.py), the same, but one factor steps by 11:
+
+```python
+for a in range(999, 99, -1):
     start, step = (a, -1) if a % 11 == 0 else (a - a % 11, -11)
-    for b in range(start, lo - 1, step):
+    for b in range(start, 99, step):
         p = a * b
         if p <= best:
             break
@@ -87,7 +101,8 @@ for a in range(hi, lo - 1, -1):
 ```
 
 `a - a % 11` is the largest multiple of 11 that is not bigger than `a`, so the
-inner loop still only looks at $b \le a$.
+inner loop still only looks at $b \le a$. For 4 or 5 digits, change `999, 99`
+to `9999, 999` or `99999, 9999` (that is what the video runs next).
 
 ## Complexity
 
@@ -124,8 +139,9 @@ exhaustive search; matches [OEIS A308803](https://oeis.org/A308803).)
 From the repository root:
 
 ```bash
-python problems/004-largest-palindrome-product/fast.py
 python problems/004-largest-palindrome-product/brute.py
+python problems/004-largest-palindrome-product/idea1.py
+python problems/004-largest-palindrome-product/fast.py
 pytest problems/004-largest-palindrome-product
 ```
 

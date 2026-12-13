@@ -1,5 +1,7 @@
 """Tests for Project Euler #4.  Run from the repository root:  pytest"""
+import contextlib
 import importlib.util
+import io
 from pathlib import Path
 
 import pytest
@@ -7,44 +9,55 @@ import pytest
 HERE = Path(__file__).resolve().parent
 
 
-def _load(name):
-    # load by path, so every problem folder can have its own brute.py / fast.py
+def _run(name):
+    # run the script by path (each problem folder has its own brute.py / fast.py) and keep its variables
     spec = importlib.util.spec_from_file_location(f"pe004_{name}", HERE / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    with contextlib.redirect_stdout(io.StringIO()):
+        spec.loader.exec_module(module)
     return module
-
-
-brute = _load("brute")
-fast = _load("fast")
 
 
 def is_palindrome(n):
     return str(n) == str(n)[::-1]
 
 
-def test_example_two_digits():
-    # 9009 = 91 * 99
-    assert brute.solve(2) == 9009
-    assert fast.solve(2) == 9009
+def search(lo, hi, use11):
+    # the same loops as fast.py / idea1.py, for any number of digits (test helper)
+    best = 0
+    for a in range(hi, lo - 1, -1):
+        start, step = ((a, -1) if a % 11 == 0 else (a - a % 11, -11)) if use11 else (a, -1)
+        for b in range(start, lo - 1, step):
+            p = a * b
+            if p <= best:
+                break
+            if is_palindrome(p):
+                best = p
+    return best
 
 
-def test_answer():
-    assert fast.solve(3) == 906609
+@pytest.mark.parametrize("name", ["brute", "idea1", "fast"])
+def test_answer(name):
+    assert _run(name).best == 906609
+
+
+def test_answer_factors():
     assert 913 * 993 == 906609 and 913 == 11 * 83
 
 
-def test_brute_and_fast_agree_three_digits():
-    assert brute.solve(3) == fast.solve(3)
+def test_example_two_digits():
+    # 9009 = 91 * 99
+    assert search(10, 99, use11=False) == 9009
+    assert search(10, 99, use11=True) == 9009
 
 
-@pytest.mark.parametrize("digits, expected", [
-    (4, 99000099),
-    (5, 9966006699),
+@pytest.mark.parametrize("lo, hi, expected", [
+    (1000, 9999, 99000099),
+    (10000, 99999, 9966006699),
 ])
-def test_larger_sizes(digits, expected):
+def test_larger_sizes(lo, hi, expected):
     # same values as OEIS A308803
-    assert fast.solve(digits) == expected
+    assert search(lo, hi, use11=True) == expected
 
 
 def test_even_length_palindromes_are_multiples_of_11():
